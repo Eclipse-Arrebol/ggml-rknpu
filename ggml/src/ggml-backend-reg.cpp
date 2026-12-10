@@ -82,6 +82,10 @@
 #include "ggml-cann.h"
 #endif
 
+#ifdef GGML_USE_RKNPU
+#include "ggml-rknpu.h"
+#endif
+
 #ifdef GGML_USE_ZENDNN
 #include "ggml-zendnn.h"
 #endif
@@ -162,6 +166,9 @@ struct ggml_backend_registry {
 #endif
 #ifdef GGML_USE_CANN
         register_backend(ggml_backend_cann_reg());
+#endif
+#ifdef GGML_USE_RKNPU
+        register_backend(ggml_backend_rknpu_reg());
 #endif
 #ifdef GGML_USE_BLAS
         register_backend(ggml_backend_blas_reg());
@@ -596,6 +603,7 @@ void ggml_backend_load_all_from_path(const char * dir_path) {
     ggml_backend_load_best("virtgpu",  silent, dir_path);
     ggml_backend_load_best("opencl",   silent, dir_path);
     ggml_backend_load_best("hexagon",  silent, dir_path);
+    ggml_backend_load_best("rknpu",    silent, dir_path);
     ggml_backend_load_best("musa",     silent, dir_path);
     ggml_backend_load_best("openvino", silent, dir_path);
     ggml_backend_load_best("cpu",      silent, dir_path);
